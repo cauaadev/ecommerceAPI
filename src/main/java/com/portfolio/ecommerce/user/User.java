@@ -1,13 +1,18 @@
 package com.portfolio.ecommerce.user;
 
+import com.portfolio.ecommerce.order.Order;
 import com.portfolio.ecommerce.shared.id.RandomId;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 @Entity
 @Table(name = "users")
@@ -27,6 +32,9 @@ public class User {
 	@CreationTimestamp
 	@Column(name = "created_at", nullable = false, updatable = false)
 	private Instant createdAt;
+
+	@OneToMany(mappedBy = "user")
+	private List<Order> orders = new ArrayList<>();
 
 	protected User() {
 	}
@@ -50,6 +58,10 @@ public class User {
 
 	public Instant getCreatedAt() {
 		return createdAt;
+	}
+
+	public List<Order> getOrders() {
+		return Collections.unmodifiableList(orders);
 	}
 
 }
