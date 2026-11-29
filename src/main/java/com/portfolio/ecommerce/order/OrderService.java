@@ -47,6 +47,22 @@ public class OrderService {
 		return OrderResponse.from(orderRepository.save(order));
 	}
 
+	@Transactional
+	public OrderResponse pay(String id) {
+		Order order = findOrderForUpdate(id);
+		order.markAsPaid();
+		return OrderResponse.from(order);
+	}
+
+	@Transactional
+	public OrderResponse cancel(String id) {
+		Order order = findOrderForUpdate(id);
+		order.cancel();
+		order.getItems().forEach(orderItem ->
+				itemRepository.increaseStock(orderItem.getItem().getId(), orderItem.getQuantity()));
+		return OrderResponse.from(order);
+	}
+
 	@Transactional(readOnly = true)
 	public OrderResponse findById(String id) {
 		return OrderResponse.from(findOrder(id));
@@ -60,6 +76,10 @@ public class OrderService {
 		return orderRepository.findByUserIdOrderByCreatedAtDesc(userId).stream()
 				.map(OrderResponse::from)
 				.toList();
+	}
+
+	private Order findOrderForUpdate(String id) {
+		return orderRepository.findLockedById(id).orElseThrow(() -> new NotFoundException("Pedido", id));
 	}
 
 	private Order findOrder(String id) {

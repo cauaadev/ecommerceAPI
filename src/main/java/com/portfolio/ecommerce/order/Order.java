@@ -1,6 +1,7 @@
 package com.portfolio.ecommerce.order;
 
 import com.portfolio.ecommerce.item.Item;
+import com.portfolio.ecommerce.shared.exception.BusinessRuleException;
 import com.portfolio.ecommerce.shared.id.RandomId;
 import com.portfolio.ecommerce.user.User;
 import jakarta.persistence.CascadeType;
@@ -72,6 +73,22 @@ public class Order {
 		OrderItem orderItem = new OrderItem(this, item, quantity);
 		items.add(orderItem);
 		total = total.add(orderItem.getSubtotal());
+	}
+
+	public void markAsPaid() {
+		requirePending("pago");
+		status = OrderStatus.PAID;
+	}
+
+	public void cancel() {
+		requirePending("cancelado");
+		status = OrderStatus.CANCELED;
+	}
+
+	private void requirePending(String action) {
+		if (status != OrderStatus.PENDING) {
+			throw new BusinessRuleException("Pedido " + id + " não pode ser " + action + " com status " + status);
+		}
 	}
 
 	public String getId() {

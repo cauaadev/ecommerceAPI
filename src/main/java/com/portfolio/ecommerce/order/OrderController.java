@@ -31,6 +31,16 @@ public class OrderController {
 		return ResponseEntity.created(location).body(response);
 	}
 
+	@PostMapping("/orders/{id}/pay")
+	public OrderResponse pay(@PathVariable String id) {
+		return orderService.pay(id);
+	}
+
+	@PostMapping("/orders/{id}/cancel")
+	public OrderResponse cancel(@PathVariable String id) {
+		return orderService.cancel(id);
+	}
+
 	@GetMapping("/orders/{id}")
 	public OrderResponse findById(@PathVariable String id) {
 		return orderService.findById(id);
