@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: ecommerce
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
