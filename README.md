@@ -1,9 +1,4 @@
-# ecommerceAPI
-
-![Java](https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white)
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.1-6DB33F?logo=springboot&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-8.4-4479A1?logo=mysql&logoColor=white)
-![Testcontainers](https://img.shields.io/badge/Testcontainers-31_testes-2496ED?logo=docker&logoColor=white)
+# E-commerce API
 
 API REST de e-commerce para cadastro de usuários e itens, criação de pedidos com controle de estoque e acompanhamento do status de pagamento via Pix ou cartão.
 
@@ -90,20 +85,10 @@ Pagar ou cancelar um pedido que não está pendente retorna `422`. O pedido é b
 
 Erros seguem o padrão ProblemDetail (RFC 9457): `400` para dados inválidos, `404` para recurso inexistente, `409` para e-mail já cadastrado e `422` para regra de negócio violada. A documentação interativa fica em `/swagger-ui.html`.
 
-## Tecnologias
+## Testes
 
-- **Java 21** e **Spring Boot 4.1** (Web MVC, Data JPA, Validation, Actuator)
-- **MySQL 8.4** com migrações versionadas pelo **Flyway**
-- **Docker Compose** para subir o banco junto com a aplicação
-- **Testcontainers** e **JUnit 5**: os 31 testes rodam contra um MySQL real em container, sem banco em memória
-- **springdoc-openapi** para a documentação da API
+Os 31 testes de integração usam JUnit 5 e Testcontainers e rodam contra um MySQL real em container, sem banco em memória.
 
-## Próximos passos
+## Stack
 
-- Processamento de pagamento orientado a eventos, com o pedido reagindo a eventos de pagamento aprovado ou recusado
-- Paginação nas listagens
-- Autenticação
-
-## Autor
-
-Desenvolvido por **Cauã Diniz** · [GitHub](https://github.com/cauaadev)
+<img src="https://img.shields.io/badge/JAVA_21-161b22?style=for-the-badge&logo=openjdk&logoColor=f89820" alt="Java 21"/> <img src="https://img.shields.io/badge/SPRING_BOOT-161b22?style=for-the-badge&logo=springboot&logoColor=6DB33F" alt="Spring Boot"/> <img src="https://img.shields.io/badge/MYSQL-161b22?style=for-the-badge&logo=mysql&logoColor=4479A1" alt="MySQL"/> <img src="https://img.shields.io/badge/FLYWAY-161b22?style=for-the-badge&logo=flyway&logoColor=CC0200" alt="Flyway"/> <img src="https://img.shields.io/badge/DOCKER-161b22?style=for-the-badge&logo=docker&logoColor=2496ED" alt="Docker"/> <img src="https://img.shields.io/badge/JUNIT_5-161b22?style=for-the-badge&logo=junit5&logoColor=25A162" alt="JUnit 5"/> <img src="https://img.shields.io/badge/TESTCONTAINERS-161b22?style=for-the-badge&logo=docker&logoColor=2496ED" alt="Testcontainers"/> <img src="https://img.shields.io/badge/SWAGGER-161b22?style=for-the-badge&logo=swagger&logoColor=85EA2D" alt="Swagger"/>
