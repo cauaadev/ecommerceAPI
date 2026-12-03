@@ -2,40 +2,17 @@
 
 API REST de e-commerce para cadastro de usuários e itens, criação de pedidos com controle de estoque e acompanhamento do status de pagamento via Pix ou cartão.
 
+## Arquitetura
+
+<p align="center">
+  <img src="docs/arquitetura.svg" alt="Arquitetura da E-commerce API" width="100%"/>
+</p>
+
 ## Modelagem
 
-```mermaid
-erDiagram
-    USERS ||--o{ ORDERS : realiza
-    ORDERS ||--|{ ORDER_ITEMS : contem
-    ITEMS ||--o{ ORDER_ITEMS : compoe
-
-    USERS {
-        varchar(16) id PK
-        varchar name
-        varchar email UK
-    }
-    ITEMS {
-        varchar(8) id PK
-        varchar name
-        int stock
-        decimal price
-    }
-    ORDERS {
-        varchar(67) id PK
-        varchar(16) user_id FK
-        varchar status
-        varchar payment_method
-        decimal total
-    }
-    ORDER_ITEMS {
-        bigint id PK
-        varchar(67) order_id FK
-        varchar(8) item_id FK
-        int quantity
-        decimal unit_price
-    }
-```
+<p align="center">
+  <img src="docs/modelagem.svg" alt="Modelagem do banco de dados" width="100%"/>
+</p>
 
 | Entidade | Formato do id | Exemplo |
 |---|---|---|
